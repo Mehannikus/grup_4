@@ -1,50 +1,38 @@
-from playwright.sync_api import sync_playwright, page
 import time
+import pytest
+from playwright.sync_api import Page
+
+@pytest.fixture(scope="session")
+def browser_context_args(browser_context_args):
+    return {
+        **browser_context_args,
+        "ignore_https_errors": True  # Жестко прописываем игнорирование SSL-ошибок в коде
+    }
+# 1. ШАГ ОТКРЫТИЯ СТРАНИЦЫ
+# Убрали префикс test_, чтобы pytest не запускал эту функцию как отдельный тест
+def open_admin_page(page: Page):
+    print("Открываем страницу сайта...")
+    # Так как у вас в консоли была ошибка 'Timeout 30000ms exceeded',
+    # увеличим время ожидания загрузки сайта до 60 секунд (60000)
+    target_url = "https://103.137.248.13:8443/admin/login".strip()
+    page.goto(target_url, timeout=60000)
 
 
-# def test_open_target_page():
-#     # Запускаем Playwright
-#     with sync_playwright() as p:
-#         # 1. Запуск браузера (chromium, firefox или webkit)
-#         # headless=False открывает видимое окно браузера, чтобы вы видели процесс
-#         browser = p.chromium.launch(headless=False)
+# 2. ШАГ ЗАПОЛНЕНИЯ ФОРМЫ
+# Переименовали аргумент в 'active_page', чтобы избежать конфликта фикстур
+def fill_auth_form(active_page: Page):
+    print("Заполняем поля авторизации...")
+    active_page.locator("#admin-login").fill("admin")
+    active_page.locator("#admin-password").fill("admin123")
+    active_page.locator("button[type='submit']").click()
+    time.sleep(5)  # Пауза, чтобы успеть увидеть заполненные поля
 
-#         # 2. Создаем контекст с ИГНОРИРОВАНИЕМ ошибок безопасности SSL-сертификатов
-#         context = browser.new_context(ignore_https_errors=True)
 
-#         # 3. Открываем новую вкладку
-#         page = context.new_page()
+# 3. ЕДИНСТВЕННЫЙ ГЛАВНЫЙ ТЕСТ
+# Pytest сам создаст браузер, передаст его в аргумент 'page' и закроет в конце теста
+def test_admin_login_flow(page: Page):
+    # Шаг А: Открываем сайт
+    open_admin_page(page)
 
-#         print("Открываем страницу сайта...")
-#         # 4. Переходим по указанному IP и порту
-#         # timeout=30000 (30 секунд) — максимальное время ожидания загрузки страницы
-#         page.goto("https://103.137.248.13:8443", timeout=30000)
-#         time.sleep(10)
-        
-        
-def test_check_page_title():
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
-        context = browser.new_context(ignore_https_errors=True)
-        page = context.new_page()
-
-        print("Открываем страницу сайта...")
-        page.goto("https://103.137.248.13:8443/admin/login", timeout=30000)
-        return page, browser, p  # Возвращаем заголовок страницы для проверки
-        time.sleep(10)
-
-def test_auth_admin():
-    page.locator("#admin-login").fill("admin")
-    page.locator("#admin-password").fill("admin123")
-    time.sleep(10)
-
-# id="admin-login"
-# id="admin-password"
-
-def main():
-    active_page, browser, playwright_instance = test_check_page_title()
-    test_auth_admin(active_page)
-    test_check_page_title()
-    
-if __name__ == "__main__":
-    main()
+    # Шаг Б: Заполняем форму
+    fill_auth_form(page)
