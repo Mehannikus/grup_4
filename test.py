@@ -38,7 +38,7 @@ def click_create_button(active_page: Page):
     # time.sleep(5)
 
 def create_form(active_page: Page):
-    fake = Faker("ru_Ru")
+    fake = Faker("ru_RU")
     active_page.locator("#new-teacher-last-name").fill(fake.last_name())
     active_page.locator("#new-teacher-first-name").fill(fake.first_name())
     active_page.locator("#new-teacher-patronymic").fill(fake.middle_name())
