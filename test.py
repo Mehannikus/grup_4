@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, page
 import time
 
 
@@ -30,14 +30,21 @@ def test_check_page_title():
 
         print("Открываем страницу сайта...")
         page.goto("https://103.137.248.13:8443/admin/login", timeout=30000)
+        return page, browser, p  # Возвращаем заголовок страницы для проверки
         time.sleep(10)
 
-
 def test_auth_admin():
-    test_check_page_title()  # Вызываем функцию для открытия страницы
+    page.locator("#admin-login").fill("admin")
+    page.locator("#admin-password").fill("admin123")
+    time.sleep(10)
+
+# id="admin-login"
+# id="admin-password"
+
+def main():
+    active_page, browser, playwright_instance = test_check_page_title()
+    test_auth_admin(active_page)
+    test_check_page_title()
     
-
-
-
-id="admin-login"
-id="admin-password"
+if __name__ == "__main__":
+    main()
