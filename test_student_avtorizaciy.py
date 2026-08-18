@@ -17,9 +17,9 @@ def open_admin_page(page: Page):
 
 def fill_auth_form(active_page: Page):
     print("Заполняем поля авторизации...")
-    active_page.locator("a[href='/login'].bg-white\/78").click()
-    active_page.locator("#login").fill("qwerty")
-    active_page.locator("input[name='password']").fill("12345")
+    active_page.locator(r"a[href='/login'].bg-white\/78").click()
+    active_page.locator("#login").fill("1234")
+    active_page.locator("input[name='password']").fill("1234")
     active_page.locator("button[type='submit']").click()
     
     time.sleep(2)
