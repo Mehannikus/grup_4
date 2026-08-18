@@ -48,8 +48,6 @@ def create_form(active_page: Page):
     active_page.get_by_role("button", name="Создать учителя", exact=True).click()
 
 
-# 3. ЕДИНСТВЕННЫЙ ГЛАВНЫЙ ТЕСТ
-# Pytest сам создаст браузер, передаст его в аргумент 'page' и закроет в конце теста
 def test_admin_login_flow(page: Page):
     # Шаг А: Открываем сайт
     open_admin_page(page)

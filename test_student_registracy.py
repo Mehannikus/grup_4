@@ -10,12 +10,8 @@ def browser_context_args(browser_context_args):
         **browser_context_args,
         "ignore_https_errors": True  # Жестко прописываем игнорирование SSL-ошибок в коде
     }
-# 1. ШАГ ОТКРЫТИЯ СТРАНИЦЫ
-# Убрали префикс test_, чтобы pytest не запускал эту функцию как отдельный тест
 def open_student(page: Page):
     print("Открываем страницу сайта...")
-    # Так как у вас в консоли была ошибка 'Timeout 30000ms exceeded',
-    # увеличим время ожидания загрузки сайта до 60 секунд (60000)
     target_url = "https://103.137.248.13:8443".strip()
     page.goto(target_url, timeout=60000)
     
@@ -35,7 +31,7 @@ def fill_student_form(page: Page):
     page.locator("#confirm-password").fill(password)
     page.get_by_role("button", name="Продолжить", exact=True).click()
     page.get_by_role("button", name="Завершить регистрацию", exact=True).click()
-    time.sleep(2)  # Пауза, чтобы успеть увидеть заполненные поля
+    time.sleep(2)
 
 
 def test_main(page: Page):
