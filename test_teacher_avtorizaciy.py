@@ -23,7 +23,7 @@ def fill_auth_form(active_page: Page):
     active_page.locator("input[name='password']").fill("1234")
     active_page.locator("button[type='submit']").click()
     
-    time.sleep(2)
+    time.sleep(5)
 
  
 def test_admin_login_flow(page: Page):
