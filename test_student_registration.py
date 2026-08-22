@@ -35,10 +35,8 @@ def fill_student_form(page: Page):
 
 
 def test_main(page: Page):
-    # Шаг А: Открываем сайт
     open_student(page)
 
-    # Шаг Б: Заполняем форму
     student_registration(page)
     fill_student_form(page)
     
