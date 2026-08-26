@@ -22,16 +22,16 @@ def fill_student_form(page: Page):
     fake = Faker("ru_RU")
     print("Заполняем поля регистрации студента...")
     password = "12345"
-    page.locator("#last-name").fill(fake.last_name())
+    page.locator("#last-name").fill(name:=fake.last_name())
     page.locator("#first-name").fill(fake.first_name())
     page.locator("#patronymic").fill(fake.middle_name())
     page.locator("#email").fill(fake.email())
-    page.locator("#register-login").fill(fake.last_name())
+    page.locator("#register-login").fill(name)
     page.locator("#register-password").fill(password)
     page.locator("#confirm-password").fill(password)
     page.get_by_role("button", name="Продолжить", exact=True).click()
     page.get_by_role("button", name="Завершить регистрацию", exact=True).click()
-    time.sleep(2)
+    time.sleep(5)
 
 
 def test_main(page: Page):
