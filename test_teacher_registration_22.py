@@ -78,3 +78,4 @@ def test_admin_login_flow(driver):
     except Exception as e:
         driver.save_screenshot("unexpected_error.png")
         pytest.fail(f"Произошла непредвиденная ошибка: {e}")
+        
