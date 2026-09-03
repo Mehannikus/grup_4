@@ -2,41 +2,41 @@ import time
 import pytest
 from playwright.sync_api import Page
 from faker import Faker
-
+import allure
+fake = Faker("ru_RU")
 
 @pytest.fixture(scope="session")
 def browser_context_args(browser_context_args):
     return {
         **browser_context_args,
-        "ignore_https_errors": True  # Жестко прописываем игнорирование SSL-ошибок в коде
+        "ignore_https_errors": True
     }
-def open_student(page: Page):
-    print("Открываем страницу сайта...")
-    target_url = "https://103.137.248.13:8443".strip()
+
+@allure.step("Открытие главной страницы")
+def open_page(page: Page):
+    target_url = "https://103.137.248.13:8443/".strip()
     page.goto(target_url, timeout=60000)
-    
-def student_registration(active_page: Page):
+
+@allure.step("Переход на страницу регистрации ученика")
+def registration(active_page: Page):
     active_page.locator("a[href='/register'].h-14").click()
-    
-def fill_student_form(page: Page):
-    fake = Faker("ru_RU")
-    print("Заполняем поля регистрации студента...")
+
+@allure.step("Заполнение формы регистрации ученика")
+def fill_student_form(active_page: Page):
     password = "12345"
-    page.locator("#last-name").fill(name:=fake.last_name())
-    page.locator("#first-name").fill(fake.first_name())
-    page.locator("#patronymic").fill(fake.middle_name())
-    page.locator("#email").fill(fake.email())
-    page.locator("#register-login").fill(name)
-    page.locator("#register-password").fill(password)
-    page.locator("#confirm-password").fill(password)
-    page.get_by_role("button", name="Продолжить", exact=True).click()
-    page.get_by_role("button", name="Завершить регистрацию", exact=True).click()
-    time.sleep(5)
+    active_page.locator("#last-name").fill(fake.last_name())
+    active_page.locator("#first-name").fill(fake.first_name())
+    active_page.locator("#patronymic").fill(fake.middle_name())
+    active_page.locator("#email").fill(fake.email())
+    active_page.locator("#register-login").fill(fake.user_name())
+    active_page.locator("#register-password").fill(password)
+    active_page.locator("#confirm-password").fill(password)
+    active_page.get_by_role("button", name="Продолжить", exact=True).click()
+    active_page.get_by_role("button", name="Завершить регистрацию", exact=True).click()
+    time.sleep(3)
 
-
-def test_main(page: Page):
-    open_student(page)
-
-    student_registration(page)
+@allure.title("Тест регистрации ученика")
+def test_student_reg(page: Page):
+    open_page(page)
+    registration(page)
     fill_student_form(page)
-    
