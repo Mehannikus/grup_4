@@ -1,0 +1,14 @@
+stages:
+  - test
+
+run_pytest:
+  stage: test
+  image: python:3.10  # Используем готовый образ с Python
+  script:
+    - pip install -r requirements.txt
+    # Запускаем pytest и сохраняем результат в XML файл
+    - pytest --junitxml=report.xml
+  artifacts:
+    when: always  # ВАЖНО: сохранять артефакты даже если тесты упали
+    reports:
+      junit: report.xml
