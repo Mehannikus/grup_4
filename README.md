@@ -26,7 +26,7 @@
 **Результаты:**
 
 | Показатель | Значение |
-|---|---|
+| --- | --- |
 | Всего зафиксировано дефектов | **13** |
 | Высокая критичность | 5 (1 исправлен, требует регрессии) |
 | Средняя критичность | 4 |
@@ -127,13 +127,14 @@ grup_4_qa511/
 4 UI-сценария на **Python + Playwright + pytest**:
 
 | Тест | Сценарий | Статус |
-|---|---|---|
+| --- | --- | --- |
 | `test_student_registration.py` | Регистрация ученика (данные через Faker) | ✅ Passed |
 | `test_student_auth.py` | Авторизация ученика | ✅ Passed |
 | `test_teacher_auth.py` | Авторизация учителя | ✅ Passed |
 | `test_create_teacher.py` | Создание учителя из админ-панели | ✅ Passed |
 
 Дополнительно в корне — экспериментальные версии:
+
 - `test_create_teacher_sel.py` — тот же сценарий на **Selenium WebDriver** с явными ожиданиями (`WebDriverWait`) и обработкой `TimeoutException`;
 - `test_android.py` — прогон в режиме эмуляции мобильного Chrome (Pixel 7, 412×915, touch).
 
@@ -176,7 +177,7 @@ python -m http.server 8000
 ## 🛠 Стек и инструменты
 
 | Категория | Инструменты |
-|---|---|
+| --- | --- |
 | Виды тестирования | Функциональное, регрессионное, кросс-браузерное (Chrome, Firefox), мобильная эмуляция |
 | Тестовая документация | Тест-план, User Stories, чек-листы, тест-кейсы, баг-реестр, отчёт о тестировании |
 | TMS | TestRail, Test IT |
@@ -210,7 +211,7 @@ python -m http.server 8000
 ## 📫 Контакты
 
 - **GitHub:** [github.com/Mehannikus](https://github.com/Mehannikus)
-- **Email:** narkozik19@gmail.com
+- **Email:** [narkozik19@gmail.com](mailto:narkozik19@gmail.com)
 - **Город:** Ярославль
 
 ---
