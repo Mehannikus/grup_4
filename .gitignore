@@ -2,3 +2,5 @@ git rm -r --cached __pycache__
 git add .gitignore
 git commit -m "Add .gitignore and stop tracking __pycache__"
 
+# Автоматические скриншоты ошибок
+error_screenshot_*.png
