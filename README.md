@@ -1,4 +1,4 @@
-# 🧪 QA Portfolio
+# 🧪 Тестировщик ПО (Junior Manual QA Engineer)
 
 Репозиторий учебных проектов по тестированию ПО: тестовая документация, реестры дефектов, прогоны в TestRail / Test IT, UI-автотесты на Playwright и Allure-отчёты.
 
